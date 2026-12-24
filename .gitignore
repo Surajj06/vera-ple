@@ -1,0 +1,14 @@
+# Local files: the kit builds what git tracks plus untracked files git does not ignore.
+# Keys for local runs (--env-file) stay out of git and out of the build.
+*.env
+.env*
+.venv/
+__pycache__/
+*.pyc
+runs/
+.pytest_cache/
+research/raw/
+# written by the install step (scripts/write_build_info.py), never committed
+BUILD_INFO.json
+# development settings only, no keys; scripts and docs load them
+!configs/*.env

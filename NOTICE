@@ -1,0 +1,9 @@
+VERA: Verified Engineering Reasoning Agent
+Copyright 2026 The VERA authors
+
+This product includes software from google-research/ple
+(https://github.com/google-research/ple, commit 5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2),
+Copyright 2026 Google LLC, licensed under the Apache License, Version 2.0:
+  - taskbridge.py (error reports reduced to the error type)
+  - engine.py (the custom-openai sample serve.py, with hook methods, content-free
+    logging and a budget stop added)

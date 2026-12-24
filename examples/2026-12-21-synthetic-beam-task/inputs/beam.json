@@ -1,0 +1,9 @@
+{
+  "span_m": 6.0,
+  "uniform_load_kN_per_m": 12.0,
+  "point_load_kN": 20.0,
+  "point_load_position_m": 3.0,
+  "elastic_modulus_GPa": 200.0,
+  "second_moment_of_area_m4": 8.5e-05,
+  "notes": "Synthetic data for harness testing. Not a real project."
+}

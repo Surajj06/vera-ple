@@ -1,0 +1,27 @@
+# VERA: Verified Engineering Reasoning Agent (see README.md).
+name: vera-engineering-agent
+# Gemini 4 Neon leads every harness column of the PLE hidden-test leaderboard (0.476 to 0.525 mean),
+# so it is the target for Stage 2. For cheap local development, switch to google-cloud/gemini-4-hydrogen.
+model_api: google-cloud/gemini-4-neon
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+  && (/opt/harness/venv/bin/python {src}/scripts/write_build_info.py {src} || true)
+serve: /opt/harness/venv/bin/python {src}/serve.py
+# Production settings for the competition endpoint only. Output length and the
+# compaction point come from VERA's per-model profile (32,000 and 150,000 for
+# Gemini), so they are not pinned here; development settings for other models
+# live in configs/ and are never used by the evaluator.
+env:
+  # Neon, Hydrogen and Helium accept xhigh, the level the PLE leaderboard ran them
+  # at. The engine's own default for Gemini is high, so this must stay explicit.
+  # For another model_api use its highest level: max for Claude and GLM, high for
+  # the rest (docs/models.md in google-research/ple, Dec 22, 2026).
+  REASONING_EFFORT: "xhigh"
+  VERA_MODE: "full"
+  VERA_REVIEW_ROUNDS: "1"
+  VERA_GATE_ROUNDS: "2"
+  VERA_COST_SOFT_USD: "30"
+  VERA_COST_HARD_USD: "60"
+  # Stage 2 limit per task, input (cached included) plus output tokens
+  VERA_TOKEN_CAP: "100000000"
